@@ -1,0 +1,2 @@
+database 'gl-trial-balance'
+	compatibilityLevel: 1601

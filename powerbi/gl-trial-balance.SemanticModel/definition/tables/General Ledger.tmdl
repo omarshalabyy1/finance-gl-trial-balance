@@ -1,0 +1,103 @@
+/// The ledger lines: one signed amount per line, with the debit and credit derived from it. Hidden columns except the two numbers that identify a posting; use the measures.
+table 'General Ledger'
+	lineageTag: 69fdb230-6933-521e-9747-21bab2c51212
+
+	/// Surrogate key of the ledger line, numbered in source order.
+	column 'Line Key'
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: 65a83dda-8a8b-5a3f-bc6f-4cefd1bab4da
+		summarizeBy: none
+		sourceColumn: Line Key
+
+	/// Posting date of the line. Hidden join column to the Date table.
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: fa093d2e-ff9f-52da-b987-f102ce2cfdc1
+		summarizeBy: none
+		sourceColumn: Date
+
+	/// Key of the Country this row belongs to. Hidden: use the Country columns instead.
+	column 'Country Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 402e6aa3-fbf3-5449-b7f9-183db83f2425
+		summarizeBy: none
+		sourceColumn: Country Key
+
+	/// Key of the Account this row belongs to. Hidden: use the Account columns instead.
+	column 'Account Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9cb5a123-1b1e-5f65-8e63-8bf024ca5640
+		summarizeBy: none
+		sourceColumn: Account Key
+
+	/// Key of the Transaction Type this row belongs to. Hidden: use the Transaction Type columns instead.
+	column 'Type Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b5c3e16c-387b-545e-8042-bcb2fad9c412
+		summarizeBy: none
+		sourceColumn: Type Key
+
+	/// The entry number stored in the source, whole part only. It is not unique: the same number is used again on other dates and in other countries.
+	column 'Entry No'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5dfa4582-6d66-54df-9e48-e41afa3beb54
+		summarizeBy: none
+		sourceColumn: Entry No
+
+	/// One date, one country and one transaction type, numbered by the preparation script. Every posting balances. A degenerate dimension: it is kept on the line.
+	column 'Posting No'
+		dataType: int64
+		formatString: 0
+		lineageTag: f6b7f57c-8417-57e6-b261-1f2d63d911cf
+		summarizeBy: none
+		sourceColumn: Posting No
+
+	/// Amount as stored in the source: assets and liabilities going up are plus, income is plus, expenses are minus.
+	column Amount
+		dataType: int64
+		isHidden
+		formatString: #,0;-#,0
+		lineageTag: 1b587dba-ca7e-5b1a-a962-9543e14b3a6e
+		summarizeBy: none
+		sourceColumn: Amount
+
+	/// Debit side of the line, derived from the stored amount and the account class. Use the measure Debits.
+	column Debit
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 34567b39-326d-5eac-bc4a-c8e81624b275
+		summarizeBy: none
+		sourceColumn: Debit
+
+	/// Credit side of the line, derived from the stored amount and the account class. Use the measure Credits.
+	column Credit
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 9dfad64d-46c9-5461-aa67-a7465e365248
+		summarizeBy: none
+		sourceColumn: Credit
+
+	partition 'General Ledger' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(OutputFolder & "fact_gl.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"line_key", Int64.Type}, {"date", type date}, {"country_key", Int64.Type}, {"account_key", Int64.Type}, {"type_key", Int64.Type}, {"entry_no", Int64.Type}, {"posting_no", Int64.Type}, {"amount", Int64.Type}, {"debit", Int64.Type}, {"credit", Int64.Type}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"line_key", "Line Key"}, {"date", "Date"}, {"country_key", "Country Key"}, {"account_key", "Account Key"}, {"type_key", "Type Key"}, {"entry_no", "Entry No"}, {"posting_no", "Posting No"}, {"amount", "Amount"}, {"debit", "Debit"}, {"credit", "Credit"}})
+				in
+				    Renamed

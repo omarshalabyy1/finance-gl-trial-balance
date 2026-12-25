@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "gl-trial-balance"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c01f5c8a-43a2-526a-9c18-4c0a1e675aec"
+  }
+}

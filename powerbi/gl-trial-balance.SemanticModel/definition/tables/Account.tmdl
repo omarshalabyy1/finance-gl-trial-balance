@@ -1,0 +1,133 @@
+/// The chart of accounts in one table: each account with its account group, sub classes, class and report.
+table Account
+	lineageTag: cdaa035f-3ad4-51ab-8c9e-d2763c2ad99d
+
+	/// Surrogate key of the account, numbered in chart-of-accounts order. Sorts the Account column.
+	column 'Account Key'
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: 3c0516c1-de9c-51ef-a5f6-770ff6ddcdb4
+		summarizeBy: none
+		sourceColumn: Account Key
+
+	/// Account number in the source chart of accounts, for example 210.
+	column 'Account Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: 37da86e8-22f7-5359-b033-b1b4009265fc
+		summarizeBy: none
+		sourceColumn: Account Code
+
+	/// Account name, for example Cash at Bank, in chart order.
+	column Account
+		dataType: string
+		lineageTag: 2e700536-bb83-5d49-8319-0cff3bc18438
+		sortByColumn: 'Account Key'
+		summarizeBy: none
+		sourceColumn: Account
+
+	/// Position of the account group in the source order. Sorts the Account Group column.
+	column 'Account Group Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 78348c50-4b15-5a4c-b61a-358e6b2edaba
+		summarizeBy: none
+		sourceColumn: Account Group Key
+
+	/// Group of accounts, for example Receivables or Staff Costs. Where the chart has no group for an account, the group repeats the account name.
+	column 'Account Group'
+		dataType: string
+		lineageTag: 113fb834-f9a6-5f85-be73-056e3533d1ab
+		sortByColumn: 'Account Group Key'
+		summarizeBy: none
+		sourceColumn: Account Group
+
+	/// Position of the sub class 2 in the source order. Sorts the Sub Class 2 column.
+	column 'Sub Class 2 Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 45a5513f-86e8-586f-b1a6-d625a04f8b03
+		summarizeBy: none
+		sourceColumn: Sub Class 2 Key
+
+	/// Second-level sub class, for example Current Assets or Marketing.
+	column 'Sub Class 2'
+		dataType: string
+		lineageTag: ae8bfafb-9ba0-5040-ad9b-75bae76405af
+		sortByColumn: 'Sub Class 2 Key'
+		summarizeBy: none
+		sourceColumn: Sub Class 2
+
+	/// Position of the sub class in the source order. Sorts the Sub Class column.
+	column 'Sub Class Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 06b1c6df-5b91-56d5-b192-a9a5b1b12658
+		summarizeBy: none
+		sourceColumn: Sub Class Key
+
+	/// Sub class, for example Assets, Liabilities, Sales or Operating Expenses.
+	column 'Sub Class'
+		dataType: string
+		lineageTag: 1fe04da7-1ff5-5a32-8366-53cb4f01095e
+		sortByColumn: 'Sub Class Key'
+		summarizeBy: none
+		sourceColumn: Sub Class
+
+	/// Position of the class in the source order. Sorts the Class column.
+	column 'Class Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0dd9983b-0da0-52d5-8907-c99a1a5b9a61
+		summarizeBy: none
+		sourceColumn: Class Key
+
+	/// Account class, for example Assets, Trading account or Operating account.
+	column Class
+		dataType: string
+		lineageTag: 15d04c1c-20f5-5831-b641-4a2cf96d35cd
+		sortByColumn: 'Class Key'
+		summarizeBy: none
+		sourceColumn: Class
+
+	/// Statement the account belongs to: Balance Sheet, Profit and Loss or Adjusting (the monthly closing entry).
+	column Report
+		dataType: string
+		lineageTag: e0210ca9-167d-55fa-a80e-34721934620b
+		sortByColumn: 'Report Order'
+		summarizeBy: none
+		sourceColumn: Report
+
+	/// Position of the report: balance sheet, profit and loss, adjusting. Sorts the Report column.
+	column 'Report Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 47aa99f7-5415-5e76-8627-aff6cdb9ba6e
+		summarizeBy: none
+		sourceColumn: Report Order
+
+	/// Income statement line the account belongs to (Sales, Cost of Sales and so on). Empty for balance sheet and adjusting accounts. The income statement measures filter on it.
+	column 'Income Statement Line'
+		dataType: string
+		isHidden
+		lineageTag: f052d661-ee5e-5762-be9a-b7e07756c0cf
+		summarizeBy: none
+		sourceColumn: Income Statement Line
+
+	partition Account = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(OutputFolder & "dim_account.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"account_key", Int64.Type}, {"account_code", Int64.Type}, {"account", type text}, {"account_group_key", Int64.Type}, {"account_group", type text}, {"sub_class_2_key", Int64.Type}, {"sub_class_2", type text}, {"sub_class_key", Int64.Type}, {"sub_class", type text}, {"class_key", Int64.Type}, {"class", type text}, {"report", type text}, {"report_order", Int64.Type}, {"income_statement_line", type text}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"account_key", "Account Key"}, {"account_code", "Account Code"}, {"account", "Account"}, {"account_group_key", "Account Group Key"}, {"account_group", "Account Group"}, {"sub_class_2_key", "Sub Class 2 Key"}, {"sub_class_2", "Sub Class 2"}, {"sub_class_key", "Sub Class Key"}, {"sub_class", "Sub Class"}, {"class_key", "Class Key"}, {"class", "Class"}, {"report", "Report"}, {"report_order", "Report Order"}, {"income_statement_line", "Income Statement Line"}})
+				in
+				    Renamed

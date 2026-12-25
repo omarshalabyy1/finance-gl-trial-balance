@@ -1,0 +1,31 @@
+/// The kind of posting. Only the ledger lines carry it: the monthly balance is not split by type.
+table 'Transaction Type'
+	lineageTag: ee0ff27c-9366-5d41-ba20-f3d37e7e9bbc
+
+	/// Surrogate key of the transaction type, numbered alphabetically.
+	column 'Type Key'
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: 97cd7f11-cbbd-5ba2-bc1b-0c018e6590d2
+		summarizeBy: none
+		sourceColumn: Type Key
+
+	/// What the posting was for, for example Cash Sales or Credit Expenses.
+	column 'Transaction Type'
+		dataType: string
+		lineageTag: 8ee3912c-0d20-52c8-9f65-489940d14f10
+		summarizeBy: none
+		sourceColumn: Transaction Type
+
+	partition 'Transaction Type' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(OutputFolder & "dim_transaction_type.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"type_key", Int64.Type}, {"transaction_type", type text}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"type_key", "Type Key"}, {"transaction_type", "Transaction Type"}})
+				in
+				    Renamed

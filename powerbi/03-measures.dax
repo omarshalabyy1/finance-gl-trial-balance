@@ -1,0 +1,325 @@
+// Every measure of the model. Written by build_pbip.py from powerbi/measures.py; edit that file, not this one.
+
+// ===== Display folder: Trial balance
+
+// Total debits. Debit and credit are derived from the stored signed amount and the account class. Format: #,0
+Debits =
+SUM ( 'General Ledger'[Debit] )
+
+// Total credits. Format: #,0
+Credits =
+SUM ( 'General Ledger'[Credit] )
+
+// Debits minus credits. Zero when the ledger balances. Format: #,0;-#,0;0
+Trial Balance Difference =
+[Debits] - [Credits]
+
+// Debits minus credits for the accounts and period in view: positive is a net debit. Format: #,0;-#,0;0
+Net Movement =
+[Debits] - [Credits]
+
+// Net debit movement, account by account, in the period in view. Format: #,0
+Debit Balance =
+SUMX ( VALUES ( Account[Account Key] ), MAX ( [Net Movement], 0 ) )
+
+// Net credit movement, account by account, in the period in view. Format: #,0
+Credit Balance =
+SUMX ( VALUES ( Account[Account Key] ), MAX ( -[Net Movement], 0 ) )
+
+// Postings: one date, one country and one transaction type. Format: #,0
+Postings =
+DISTINCTCOUNT ( 'General Ledger'[Posting No] )
+
+// Ledger lines. Format: #,0
+Lines =
+COUNTROWS ( 'General Ledger' )
+
+// Accounts with at least one line. Format: #,0
+Accounts Used =
+DISTINCTCOUNT ( 'General Ledger'[Account Key] )
+
+// Accounts in the chart of accounts. Format: #,0
+Accounts in Chart =
+COUNTROWS ( ALL ( Account ) )
+
+// The stored amount: assets and liabilities up are plus, income plus, expenses minus. Format: #,0;-#,0;0
+Amount as Stored =
+SUM ( 'General Ledger'[Amount] )
+
+// Profit moved to retained earnings by the monthly closing entry (the entry on the adjusting account). Format: #,0;-#,0;0
+Profit Transferred =
+CALCULATE ( -[Amount as Stored], Account[Report] = "Adjusting" )
+
+// ===== Display folder: Balances
+
+// Balance at the end of the last month in view, since the first posting: positive is a debit balance. Adds across accounts and countries, never across months. Format: #,0;-#,0;0
+Closing Balance =
+VAR LastMonth = MAX ( 'Monthly Balance'[Month End] )
+RETURN
+    CALCULATE ( SUM ( 'Monthly Balance'[Closing Balance] ), 'Monthly Balance'[Month End] = LastMonth )
+
+// Debit balances at the end of the period in view, account by account. Format: #,0
+Closing Debit Balance =
+SUMX ( VALUES ( Account[Account Key] ), MAX ( [Closing Balance], 0 ) )
+
+// Credit balances at the end of the period in view, account by account. Format: #,0
+Closing Credit Balance =
+SUMX ( VALUES ( Account[Account Key] ), MAX ( -[Closing Balance], 0 ) )
+
+// ===== Display folder: Income statement
+
+// Sales, stored sign: income is plus, costs are minus, so every subtotal adds up. Format: #,0;-#,0;0
+Sales =
+CALCULATE ( [Amount as Stored], Account[Income Statement Line] = "Sales" )
+
+// Sales Returns, stored sign: income is plus, costs are minus, so every subtotal adds up. Format: #,0;-#,0;0
+Sales Returns =
+CALCULATE ( [Amount as Stored], Account[Income Statement Line] = "Sales Returns" )
+
+// Cost of Sales, stored sign: income is plus, costs are minus, so every subtotal adds up. Format: #,0;-#,0;0
+Cost of Sales =
+CALCULATE ( [Amount as Stored], Account[Income Statement Line] = "Cost of Sales" )
+
+// Operating Expenses, stored sign: income is plus, costs are minus, so every subtotal adds up. Format: #,0;-#,0;0
+Operating Expenses =
+CALCULATE ( [Amount as Stored], Account[Income Statement Line] = "Operating Expenses" )
+
+// Depreciation & Amortization, stored sign: income is plus, costs are minus, so every subtotal adds up. Format: #,0;-#,0;0
+Depreciation & Amortization =
+CALCULATE ( [Amount as Stored], Account[Income Statement Line] = "Depreciation & Amortization" )
+
+// Non-operating Items, stored sign: income is plus, costs are minus, so every subtotal adds up. Format: #,0;-#,0;0
+Non-operating Items =
+CALCULATE ( [Amount as Stored], Account[Income Statement Line] = "Non-operating Items" )
+
+// Interest Expense, stored sign: income is plus, costs are minus, so every subtotal adds up. Format: #,0;-#,0;0
+Interest Expense =
+CALCULATE ( [Amount as Stored], Account[Income Statement Line] = "Interest Expense" )
+
+// Taxation, stored sign: income is plus, costs are minus, so every subtotal adds up. Format: #,0;-#,0;0
+Taxation =
+CALCULATE ( [Amount as Stored], Account[Income Statement Line] = "Taxation" )
+
+// Sales plus sales returns (returns are negative). Format: #,0;-#,0;0
+Net Sales =
+[Sales] + [Sales Returns]
+
+// Net sales plus cost of sales. Format: #,0;-#,0;0
+Gross Profit =
+[Net Sales] + [Cost of Sales]
+
+// Gross profit less operating expenses and depreciation and amortization. Format: #,0;-#,0;0
+Operating Profit =
+[Gross Profit] + [Operating Expenses] + [Depreciation & Amortization]
+
+// Operating profit plus non-operating items, interest and taxation. Format: #,0;-#,0;0
+Net Profit =
+[Operating Profit] + [Non-operating Items] + [Interest Expense] + [Taxation]
+
+// Gross profit as a share of net sales. Format: 0.0%
+Gross Margin % =
+DIVIDE ( [Gross Profit], [Net Sales] )
+
+// Operating profit as a share of net sales. Format: 0.0%
+Operating Margin % =
+DIVIDE ( [Operating Profit], [Net Sales] )
+
+// Net profit as a share of net sales. Format: 0.0%
+Net Margin % =
+DIVIDE ( [Net Profit], [Net Sales] )
+
+// The amount for the income statement line on the current row. Format: #,0;-#,0;0
+Line Amount =
+SWITCH (
+    SELECTEDVALUE ( 'Statement Line'[Line] ),
+    "Sales", [Sales],
+    "Sales Returns", [Sales Returns],
+    "Net Sales", [Net Sales],
+    "Cost of Sales", [Cost of Sales],
+    "Gross Profit", [Gross Profit],
+    "Operating Expenses", [Operating Expenses],
+    "Depreciation & Amortization", [Depreciation & Amortization],
+    "Operating Profit", [Operating Profit],
+    "Non-operating Items", [Non-operating Items],
+    "Interest Expense", [Interest Expense],
+    "Taxation", [Taxation],
+    "Net Profit", [Net Profit]
+)
+
+// ===== Display folder: Prior year
+
+// Net Sales for the same period one year earlier. Format: #,0;-#,0;0
+Net Sales PY =
+CALCULATE ( [Net Sales], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+
+// Gross Profit for the same period one year earlier. Format: #,0;-#,0;0
+Gross Profit PY =
+CALCULATE ( [Gross Profit], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+
+// Operating Profit for the same period one year earlier. Format: #,0;-#,0;0
+Operating Profit PY =
+CALCULATE ( [Operating Profit], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+
+// Net Profit for the same period one year earlier. Format: #,0;-#,0;0
+Net Profit PY =
+CALCULATE ( [Net Profit], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+
+// Income statement line, same period one year earlier. Format: #,0;-#,0;0
+Line Amount PY =
+CALCULATE ( [Line Amount], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+
+// Change against last year as a share of last year. Positive is better because costs are negative. Format: +0.0%;-0.0%;0.0%
+Line vs PY % =
+DIVIDE ( [Line Amount] - [Line Amount PY], ABS ( [Line Amount PY] ) )
+
+// ===== Display folder: KPI badges
+
+// Change of Net Sales against the same period one year earlier. Format: +0.0%;-0.0%;0.0%
+Net Sales vs prior year =
+DIVIDE ( [Net Sales] - [Net Sales PY], ABS ( [Net Sales PY] ) )
+
+// Badge text: arrow and change of Net Sales against last year.
+Net Sales vs prior year Label =
+VAR Change = [Net Sales vs prior year]
+RETURN
+    IF ( ISBLANK ( Change ), "No data", IF ( Change >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( Change ), "0.0%" ) )
+
+// Green when the check holds, red when not.
+Net Sales vs prior year Colour =
+IF ( [Net Sales vs prior year] >= 0, "#2E9E6B", "#C2410C" )
+
+// Light background to match the colour.
+Net Sales vs prior year Background =
+IF ( [Net Sales vs prior year] >= 0, "#E6F4EC", "#FBEAE2" )
+
+// Change of Gross Profit against the same period one year earlier. Format: +0.0%;-0.0%;0.0%
+Gross Profit vs prior year =
+DIVIDE ( [Gross Profit] - [Gross Profit PY], ABS ( [Gross Profit PY] ) )
+
+// Badge text: arrow and change of Gross Profit against last year.
+Gross Profit vs prior year Label =
+VAR Change = [Gross Profit vs prior year]
+RETURN
+    IF ( ISBLANK ( Change ), "No data", IF ( Change >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( Change ), "0.0%" ) )
+
+// Green when the check holds, red when not.
+Gross Profit vs prior year Colour =
+IF ( [Gross Profit vs prior year] >= 0, "#2E9E6B", "#C2410C" )
+
+// Light background to match the colour.
+Gross Profit vs prior year Background =
+IF ( [Gross Profit vs prior year] >= 0, "#E6F4EC", "#FBEAE2" )
+
+// Change of Operating Profit against the same period one year earlier. Format: +0.0%;-0.0%;0.0%
+Operating Profit vs prior year =
+DIVIDE ( [Operating Profit] - [Operating Profit PY], ABS ( [Operating Profit PY] ) )
+
+// Badge text: arrow and change of Operating Profit against last year.
+Operating Profit vs prior year Label =
+VAR Change = [Operating Profit vs prior year]
+RETURN
+    IF ( ISBLANK ( Change ), "No data", IF ( Change >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( Change ), "0.0%" ) )
+
+// Green when the check holds, red when not.
+Operating Profit vs prior year Colour =
+IF ( [Operating Profit vs prior year] >= 0, "#2E9E6B", "#C2410C" )
+
+// Light background to match the colour.
+Operating Profit vs prior year Background =
+IF ( [Operating Profit vs prior year] >= 0, "#E6F4EC", "#FBEAE2" )
+
+// Change of Net Profit against the same period one year earlier. Format: +0.0%;-0.0%;0.0%
+Net Profit vs prior year =
+DIVIDE ( [Net Profit] - [Net Profit PY], ABS ( [Net Profit PY] ) )
+
+// Badge text: arrow and change of Net Profit against last year.
+Net Profit vs prior year Label =
+VAR Change = [Net Profit vs prior year]
+RETURN
+    IF ( ISBLANK ( Change ), "No data", IF ( Change >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( Change ), "0.0%" ) )
+
+// Green when the check holds, red when not.
+Net Profit vs prior year Colour =
+IF ( [Net Profit vs prior year] >= 0, "#2E9E6B", "#C2410C" )
+
+// Light background to match the colour.
+Net Profit vs prior year Background =
+IF ( [Net Profit vs prior year] >= 0, "#E6F4EC", "#FBEAE2" )
+
+// Badge text: balanced, or the size of the difference.
+Debits balance check Label =
+IF ( ROUND ( [Trial Balance Difference], 2 ) = 0, "✓ Balanced", "Out by " & FORMAT ( ABS ( [Trial Balance Difference] ), "#,0" ) )
+
+// Green when the check holds, red when not.
+Debits balance check Colour =
+IF ( ROUND ( [Trial Balance Difference], 2 ) = 0, "#2E9E6B", "#C2410C" )
+
+// Light background to match the colour.
+Debits balance check Background =
+IF ( ROUND ( [Trial Balance Difference], 2 ) = 0, "#E6F4EC", "#FBEAE2" )
+
+// Badge text: profit equals the profit moved to retained earnings.
+Net profit closing check Label =
+IF ( ROUND ( [Net Profit] - [Profit Transferred], 2 ) = 0, "✓ Matches closing entry", "Differs by " & FORMAT ( ABS ( [Net Profit] - [Profit Transferred] ), "#,0" ) )
+
+// Green when the check holds, red when not.
+Net profit closing check Colour =
+IF ( ROUND ( [Net Profit] - [Profit Transferred], 2 ) = 0, "#2E9E6B", "#C2410C" )
+
+// Light background to match the colour.
+Net profit closing check Background =
+IF ( ROUND ( [Net Profit] - [Profit Transferred], 2 ) = 0, "#E6F4EC", "#FBEAE2" )
+
+// Badge text: lines per posting.
+Postings lines Label =
+FORMAT ( DIVIDE ( [Lines], [Postings] ), "0.0" ) & " lines each"
+
+// Badge text colour (neutral).
+Postings lines Colour =
+"#5B6B7A"
+
+// Badge background (neutral).
+Postings lines Background =
+"#EEF1F4"
+
+// Badge text: share of the chart in use.
+Accounts used share Label =
+FORMAT ( DIVIDE ( [Accounts Used], [Accounts in Chart] ), "0%" ) & " of chart"
+
+// Badge text colour (neutral).
+Accounts used share Colour =
+"#5B6B7A"
+
+// Badge background (neutral).
+Accounts used share Background =
+"#EEF1F4"
+
+// Badge text: which side the movement is on.
+Net movement side Label =
+IF ( [Net Movement] >= 0, "Net debit", "Net credit" )
+
+// Badge text colour (neutral).
+Net movement side Colour =
+"#5B6B7A"
+
+// Badge background (neutral).
+Net movement side Background =
+"#EEF1F4"
+
+// Badge text: net side and size.
+Debits side Label =
+IF ( [Net Movement] >= 0, "Net debit ", "Net credit " ) & FORMAT ( ABS ( [Net Movement] ), "#,0" )
+
+// Badge text colour (neutral).
+Debits side Colour =
+"#5B6B7A"
+
+// Badge background (neutral).
+Debits side Background =
+"#EEF1F4"
+
+// ===== Display folder: Analytics
+
+// Median of the monthly debits in the current filter: the dashed line on the debits and credits chart. Format: #,0
+Median Monthly Debits =
+MEDIANX ( VALUES ( 'Date'[Month] ), [Debits] )

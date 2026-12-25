@@ -1,0 +1,21 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+annotation PBI_QueryOrder = ["OutputFolder", "General Ledger", "Monthly Balance", "Date", "Account", "Country", "Transaction Type", "Statement Line", "_Measures"]
+
+ref table 'General Ledger'
+ref table 'Monthly Balance'
+ref table Date
+ref table Account
+ref table Country
+ref table 'Transaction Type'
+ref table 'Statement Line'
+ref table _Measures
+ref expression OutputFolder

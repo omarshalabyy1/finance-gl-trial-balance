@@ -1,0 +1,526 @@
+/// All measures of the model, in display folders. No data.
+table _Measures
+	lineageTag: 765b77ff-3f16-57f6-9e5d-65a809bd1283
+
+	/// Placeholder column that lets the table exist. Hidden.
+	/// Treemap colour: the biggest account is the darkest. Every colour is dark enough for white labels.
+	measure 'Account Colour' =
+			VAR _rank = RANKX ( ALLSELECTED ( Account[Account], Account[Account Key] ), [Debits],, DESC, DENSE )
+			RETURN
+			    SWITCH ( _rank, 1, "#0E1630", 2, "#1E3A8A", 3, "#1D4ED8", 4, "#2563EB", "#4A5675" )
+		formatString: @
+		displayFolder: Analytics
+		lineageTag: b3acf5cc-e192-569f-9c6e-82548ef220b2
+
+	column Column1
+		dataType: string
+		isHidden
+		lineageTag: 3c54790f-fc80-57f5-a138-5d60c44fbec8
+		summarizeBy: none
+		sourceColumn: Column1
+
+	/// Total debits. Debit and credit are derived from the stored signed amount and the account class.
+	measure Debits =
+			SUM ( 'General Ledger'[Debit] )
+		formatString: #,0
+		displayFolder: Trial balance
+		lineageTag: 3b6a76cc-4804-5d8f-bd77-287f5f555866
+
+	/// Total credits.
+	measure Credits =
+			SUM ( 'General Ledger'[Credit] )
+		formatString: #,0
+		displayFolder: Trial balance
+		lineageTag: d8bd2e8a-e1d1-5c3d-bcfa-78f992a86781
+
+	/// Debits minus credits. Zero when the ledger balances.
+	measure 'Trial Balance Difference' =
+			[Debits] - [Credits]
+		formatString: #,0;-#,0;0
+		displayFolder: Trial balance
+		lineageTag: 3fce4022-8207-5907-a747-85cc458bddf4
+
+	/// Debits minus credits for the accounts and period in view: positive is a net debit.
+	measure 'Net Movement' =
+			[Debits] - [Credits]
+		formatString: #,0;-#,0;0
+		displayFolder: Trial balance
+		lineageTag: 0a367d7f-0280-53a0-80a0-1fa37b6f2dda
+
+	/// Net debit movement, account by account, in the period in view.
+	measure 'Debit Balance' =
+			SUMX ( VALUES ( Account[Account Key] ), MAX ( [Net Movement], 0 ) )
+		formatString: #,0
+		displayFolder: Trial balance
+		lineageTag: 14274e10-e6d6-5add-b9b7-10ecd00ca459
+
+	/// Net credit movement, account by account, in the period in view.
+	measure 'Credit Balance' =
+			SUMX ( VALUES ( Account[Account Key] ), MAX ( -[Net Movement], 0 ) )
+		formatString: #,0
+		displayFolder: Trial balance
+		lineageTag: 7ffeab33-c7dc-58ab-9f03-d633add259cd
+
+	/// Postings: one date, one country and one transaction type.
+	measure Postings =
+			DISTINCTCOUNT ( 'General Ledger'[Posting No] )
+		formatString: #,0
+		displayFolder: Trial balance
+		lineageTag: afb11694-93ec-52bc-b19f-39db2147a0ca
+
+	/// Ledger lines.
+	measure Lines =
+			COUNTROWS ( 'General Ledger' )
+		formatString: #,0
+		displayFolder: Trial balance
+		lineageTag: 995a7e34-121c-5521-85e9-3b9a16a66a8b
+
+	/// Accounts with at least one line.
+	measure 'Accounts Used' =
+			DISTINCTCOUNT ( 'General Ledger'[Account Key] )
+		formatString: #,0
+		displayFolder: Trial balance
+		lineageTag: d8c1fd86-de0b-53f0-89ce-28c0fa34ad89
+
+	/// Accounts in the chart of accounts.
+	measure 'Accounts in Chart' =
+			COUNTROWS ( ALL ( Account ) )
+		formatString: #,0
+		displayFolder: Trial balance
+		lineageTag: 4dfcd355-4f89-5d9f-888f-7e323fa60049
+
+	/// The stored amount: assets and liabilities up are plus, income plus, expenses minus.
+	measure 'Amount as Stored' =
+			SUM ( 'General Ledger'[Amount] )
+		formatString: #,0;-#,0;0
+		displayFolder: Trial balance
+		lineageTag: 89254a64-4318-50f7-9fd7-5a8cabb35e97
+
+	/// Profit moved to retained earnings by the monthly closing entry (the entry on the adjusting account).
+	measure 'Profit Transferred' =
+			CALCULATE ( -[Amount as Stored], Account[Report] = "Adjusting" )
+		formatString: #,0;-#,0;0
+		displayFolder: Trial balance
+		lineageTag: d639d8fc-68d2-5aca-ac10-01be216a0ea9
+
+	/// Balance at the end of the last month in view, since the first posting: positive is a debit balance. Adds across accounts and countries, never across months.
+	measure 'Closing Balance' =
+			VAR LastMonth = MAX ( 'Monthly Balance'[Month End] )
+			RETURN
+			    CALCULATE ( SUM ( 'Monthly Balance'[Closing Balance] ), 'Monthly Balance'[Month End] = LastMonth )
+		formatString: #,0;-#,0;0
+		displayFolder: Balances
+		lineageTag: d1cd3c19-52c4-58fe-bf31-5a729920cad6
+
+	/// Debit balances at the end of the period in view, account by account.
+	measure 'Closing Debit Balance' =
+			SUMX ( VALUES ( Account[Account Key] ), MAX ( [Closing Balance], 0 ) )
+		formatString: #,0
+		displayFolder: Balances
+		lineageTag: 9dca43a7-eb36-507f-aef0-86e2f6d5535b
+
+	/// Credit balances at the end of the period in view, account by account.
+	measure 'Closing Credit Balance' =
+			SUMX ( VALUES ( Account[Account Key] ), MAX ( -[Closing Balance], 0 ) )
+		formatString: #,0
+		displayFolder: Balances
+		lineageTag: e058459c-724f-54bf-b636-bd66100f0e46
+
+	/// Sales, stored sign: income is plus, costs are minus, so every subtotal adds up.
+	measure Sales =
+			CALCULATE ( [Amount as Stored], Account[Income Statement Line] = "Sales" )
+		formatString: #,0;-#,0;0
+		displayFolder: Income statement
+		lineageTag: b7e49fc7-0d9a-5c34-9458-2ae92f690217
+
+	/// Sales Returns, stored sign: income is plus, costs are minus, so every subtotal adds up.
+	measure 'Sales Returns' =
+			CALCULATE ( [Amount as Stored], Account[Income Statement Line] = "Sales Returns" )
+		formatString: #,0;-#,0;0
+		displayFolder: Income statement
+		lineageTag: a8b8377d-4039-5d7f-80e0-5ad24a0ca4f2
+
+	/// Cost of Sales, stored sign: income is plus, costs are minus, so every subtotal adds up.
+	measure 'Cost of Sales' =
+			CALCULATE ( [Amount as Stored], Account[Income Statement Line] = "Cost of Sales" )
+		formatString: #,0;-#,0;0
+		displayFolder: Income statement
+		lineageTag: 934f3764-86d4-5d33-a5f6-f551c46bed9b
+
+	/// Operating Expenses, stored sign: income is plus, costs are minus, so every subtotal adds up.
+	measure 'Operating Expenses' =
+			CALCULATE ( [Amount as Stored], Account[Income Statement Line] = "Operating Expenses" )
+		formatString: #,0;-#,0;0
+		displayFolder: Income statement
+		lineageTag: a1fcca5f-89ba-5ebe-9a83-9d8e997eb6d7
+
+	/// Depreciation & Amortization, stored sign: income is plus, costs are minus, so every subtotal adds up.
+	measure 'Depreciation & Amortization' =
+			CALCULATE ( [Amount as Stored], Account[Income Statement Line] = "Depreciation & Amortization" )
+		formatString: #,0;-#,0;0
+		displayFolder: Income statement
+		lineageTag: fe7593a0-eb3f-5402-8b09-564658eda98b
+
+	/// Non-operating Items, stored sign: income is plus, costs are minus, so every subtotal adds up.
+	measure 'Non-operating Items' =
+			CALCULATE ( [Amount as Stored], Account[Income Statement Line] = "Non-operating Items" )
+		formatString: #,0;-#,0;0
+		displayFolder: Income statement
+		lineageTag: 3d259337-77f8-566f-a1fa-dc35d6ec5825
+
+	/// Interest Expense, stored sign: income is plus, costs are minus, so every subtotal adds up.
+	measure 'Interest Expense' =
+			CALCULATE ( [Amount as Stored], Account[Income Statement Line] = "Interest Expense" )
+		formatString: #,0;-#,0;0
+		displayFolder: Income statement
+		lineageTag: 43cb271f-f66b-52a5-9234-ea69266561a9
+
+	/// Taxation, stored sign: income is plus, costs are minus, so every subtotal adds up.
+	measure Taxation =
+			CALCULATE ( [Amount as Stored], Account[Income Statement Line] = "Taxation" )
+		formatString: #,0;-#,0;0
+		displayFolder: Income statement
+		lineageTag: f9951081-6fdd-573b-8e5d-de229d1c8f9d
+
+	/// Sales plus sales returns (returns are negative).
+	measure 'Net Sales' =
+			[Sales] + [Sales Returns]
+		formatString: #,0;-#,0;0
+		displayFolder: Income statement
+		lineageTag: 4d52b6a9-3025-5122-9a0f-4f4f914f6ec6
+
+	/// Net sales plus cost of sales.
+	measure 'Gross Profit' =
+			[Net Sales] + [Cost of Sales]
+		formatString: #,0;-#,0;0
+		displayFolder: Income statement
+		lineageTag: aca97af9-bdae-5c3b-8d2a-87d8685f09c4
+
+	/// Gross profit less operating expenses and depreciation and amortization.
+	measure 'Operating Profit' =
+			[Gross Profit] + [Operating Expenses] + [Depreciation & Amortization]
+		formatString: #,0;-#,0;0
+		displayFolder: Income statement
+		lineageTag: 5d972080-5121-5730-bcf6-8b8cc07d536e
+
+	/// Operating profit plus non-operating items, interest and taxation.
+	measure 'Net Profit' =
+			[Operating Profit] + [Non-operating Items] + [Interest Expense] + [Taxation]
+		formatString: #,0;-#,0;0
+		displayFolder: Income statement
+		lineageTag: 6ad08ec6-5319-57ba-9787-605528b4410b
+
+	/// Gross profit as a share of net sales.
+	measure 'Gross Margin %' =
+			DIVIDE ( [Gross Profit], [Net Sales] )
+		formatString: 0.0%
+		displayFolder: Income statement
+		lineageTag: 509d3b30-d71b-520d-8015-01ee9db1e252
+
+	/// Operating profit as a share of net sales.
+	measure 'Operating Margin %' =
+			DIVIDE ( [Operating Profit], [Net Sales] )
+		formatString: 0.0%
+		displayFolder: Income statement
+		lineageTag: 83965d5f-97d9-5247-8a44-8efd6e2c5bb5
+
+	/// Net profit as a share of net sales.
+	measure 'Net Margin %' =
+			DIVIDE ( [Net Profit], [Net Sales] )
+		formatString: 0.0%
+		displayFolder: Income statement
+		lineageTag: 627d1f3d-216e-5058-91fc-d33c71e53d8e
+
+	/// The amount for the income statement line on the current row.
+	measure 'Line Amount' =
+			SWITCH (
+			    SELECTEDVALUE ( 'Statement Line'[Line] ),
+			    "Sales", [Sales],
+			    "Sales Returns", [Sales Returns],
+			    "Net Sales", [Net Sales],
+			    "Cost of Sales", [Cost of Sales],
+			    "Gross Profit", [Gross Profit],
+			    "Operating Expenses", [Operating Expenses],
+			    "Depreciation & Amortization", [Depreciation & Amortization],
+			    "Operating Profit", [Operating Profit],
+			    "Non-operating Items", [Non-operating Items],
+			    "Interest Expense", [Interest Expense],
+			    "Taxation", [Taxation],
+			    "Net Profit", [Net Profit]
+			)
+		formatString: #,0;-#,0;0
+		displayFolder: Income statement
+		lineageTag: 8e86b27b-c6d9-5ceb-90ba-9faa0a9999d5
+
+	/// Net Sales for the same period one year earlier.
+	measure 'Net Sales PY' =
+			CALCULATE ( [Net Sales], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: #,0;-#,0;0
+		displayFolder: Prior year
+		lineageTag: 00660d87-2845-5828-a244-018bfac82f5a
+
+	/// Gross Profit for the same period one year earlier.
+	measure 'Gross Profit PY' =
+			CALCULATE ( [Gross Profit], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: #,0;-#,0;0
+		displayFolder: Prior year
+		lineageTag: 4f358ac2-fabb-5358-aa19-0241976f8f66
+
+	/// Operating Profit for the same period one year earlier.
+	measure 'Operating Profit PY' =
+			CALCULATE ( [Operating Profit], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: #,0;-#,0;0
+		displayFolder: Prior year
+		lineageTag: fceff03c-8432-5678-8262-7a2d231f3045
+
+	/// Net Profit for the same period one year earlier.
+	measure 'Net Profit PY' =
+			CALCULATE ( [Net Profit], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: #,0;-#,0;0
+		displayFolder: Prior year
+		lineageTag: f3fbeef8-842d-5e4f-a8af-a5001acb689d
+
+	/// Income statement line, same period one year earlier.
+	measure 'Line Amount PY' =
+			CALCULATE ( [Line Amount], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: #,0;-#,0;0
+		displayFolder: Prior year
+		lineageTag: 2b6c5ec6-8a40-54d9-9d9f-2557dc5b90fb
+
+	/// Change against last year as a share of last year. Positive is better because costs are negative.
+	measure 'Line vs PY %' =
+			DIVIDE ( [Line Amount] - [Line Amount PY], ABS ( [Line Amount PY] ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Prior year
+		lineageTag: 7cb5dfd8-2bb4-5fcd-a2ae-d7c9537ba65a
+
+	/// Change of Net Sales against the same period one year earlier.
+	measure 'Net Sales vs prior year' =
+			DIVIDE ( [Net Sales] - [Net Sales PY], ABS ( [Net Sales PY] ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: KPI badges
+		lineageTag: 618647e9-b70d-5447-8617-91106d150380
+
+	/// Badge text: arrow and change of Net Sales against last year.
+	measure 'Net Sales vs prior year Label' =
+			VAR Change = [Net Sales vs prior year]
+			RETURN
+			    IF ( ISBLANK ( Change ), "No data", IF ( Change >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( Change ), "0.0%" ) )
+		displayFolder: KPI badges
+		lineageTag: 7ed7117f-2fab-577a-9779-872d1d117347
+
+	/// Green when the check holds, red when not.
+	measure 'Net Sales vs prior year Colour' =
+			IF ( [Net Sales vs prior year] >= 0, "#2E9E6B", "#C2410C" )
+		displayFolder: KPI badges
+		lineageTag: 8f3bbd2d-38bc-58eb-877d-c99d74034618
+
+	/// Light background to match the colour.
+	measure 'Net Sales vs prior year Background' =
+			IF ( [Net Sales vs prior year] >= 0, "#E6F4EC", "#FBEAE2" )
+		displayFolder: KPI badges
+		lineageTag: f301f07b-0ab1-57bf-be4e-aecf02ffde77
+
+	/// Change of Gross Profit against the same period one year earlier.
+	measure 'Gross Profit vs prior year' =
+			DIVIDE ( [Gross Profit] - [Gross Profit PY], ABS ( [Gross Profit PY] ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: KPI badges
+		lineageTag: fbc3bd19-30b8-5674-8f86-cb99494da24c
+
+	/// Badge text: arrow and change of Gross Profit against last year.
+	measure 'Gross Profit vs prior year Label' =
+			VAR Change = [Gross Profit vs prior year]
+			RETURN
+			    IF ( ISBLANK ( Change ), "No data", IF ( Change >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( Change ), "0.0%" ) )
+		displayFolder: KPI badges
+		lineageTag: 547ce8f4-61fc-5256-9f17-0ea8aec880be
+
+	/// Green when the check holds, red when not.
+	measure 'Gross Profit vs prior year Colour' =
+			IF ( [Gross Profit vs prior year] >= 0, "#2E9E6B", "#C2410C" )
+		displayFolder: KPI badges
+		lineageTag: 29f2261e-7486-575f-b22d-32ffd6c48f14
+
+	/// Light background to match the colour.
+	measure 'Gross Profit vs prior year Background' =
+			IF ( [Gross Profit vs prior year] >= 0, "#E6F4EC", "#FBEAE2" )
+		displayFolder: KPI badges
+		lineageTag: 8f4658c1-4e80-55b3-b4f4-547974fd36d4
+
+	/// Change of Operating Profit against the same period one year earlier.
+	measure 'Operating Profit vs prior year' =
+			DIVIDE ( [Operating Profit] - [Operating Profit PY], ABS ( [Operating Profit PY] ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: KPI badges
+		lineageTag: e15fa16e-016e-57f1-88cc-357ff4c737c4
+
+	/// Badge text: arrow and change of Operating Profit against last year.
+	measure 'Operating Profit vs prior year Label' =
+			VAR Change = [Operating Profit vs prior year]
+			RETURN
+			    IF ( ISBLANK ( Change ), "No data", IF ( Change >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( Change ), "0.0%" ) )
+		displayFolder: KPI badges
+		lineageTag: cd9520ba-2047-5ad4-9a95-79776827dc76
+
+	/// Green when the check holds, red when not.
+	measure 'Operating Profit vs prior year Colour' =
+			IF ( [Operating Profit vs prior year] >= 0, "#2E9E6B", "#C2410C" )
+		displayFolder: KPI badges
+		lineageTag: bd45393b-26d8-565f-b90a-84927b110d1f
+
+	/// Light background to match the colour.
+	measure 'Operating Profit vs prior year Background' =
+			IF ( [Operating Profit vs prior year] >= 0, "#E6F4EC", "#FBEAE2" )
+		displayFolder: KPI badges
+		lineageTag: 2a723d2d-7963-5d64-89bf-fe8bd6f00dad
+
+	/// Change of Net Profit against the same period one year earlier.
+	measure 'Net Profit vs prior year' =
+			DIVIDE ( [Net Profit] - [Net Profit PY], ABS ( [Net Profit PY] ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: KPI badges
+		lineageTag: 59377a79-b8e6-573f-954d-0a65739c7833
+
+	/// Badge text: arrow and change of Net Profit against last year.
+	measure 'Net Profit vs prior year Label' =
+			VAR Change = [Net Profit vs prior year]
+			RETURN
+			    IF ( ISBLANK ( Change ), "No data", IF ( Change >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( Change ), "0.0%" ) )
+		displayFolder: KPI badges
+		lineageTag: bdb5347f-4fa1-5f27-817c-f34e8043b567
+
+	/// Green when the check holds, red when not.
+	measure 'Net Profit vs prior year Colour' =
+			IF ( [Net Profit vs prior year] >= 0, "#2E9E6B", "#C2410C" )
+		displayFolder: KPI badges
+		lineageTag: 05028d41-84c5-5d21-ad20-2614b3e41f34
+
+	/// Light background to match the colour.
+	measure 'Net Profit vs prior year Background' =
+			IF ( [Net Profit vs prior year] >= 0, "#E6F4EC", "#FBEAE2" )
+		displayFolder: KPI badges
+		lineageTag: 2e365e18-b0db-52b0-93c4-57ed9b22f4f3
+
+	/// Badge text: balanced, or the size of the difference.
+	measure 'Debits balance check Label' =
+			IF ( ROUND ( [Trial Balance Difference], 2 ) = 0, "✓ Balanced", "Out by " & FORMAT ( ABS ( [Trial Balance Difference] ), "#,0" ) )
+		displayFolder: KPI badges
+		lineageTag: 68552625-1ec3-565b-93c4-8e126a39f789
+
+	/// Green when the check holds, red when not.
+	measure 'Debits balance check Colour' =
+			IF ( ROUND ( [Trial Balance Difference], 2 ) = 0, "#2E9E6B", "#C2410C" )
+		displayFolder: KPI badges
+		lineageTag: 16eeef4d-2430-5359-9b8e-bfc55cf7d98f
+
+	/// Light background to match the colour.
+	measure 'Debits balance check Background' =
+			IF ( ROUND ( [Trial Balance Difference], 2 ) = 0, "#E6F4EC", "#FBEAE2" )
+		displayFolder: KPI badges
+		lineageTag: 62f1c086-7c44-5300-b757-f5c952a853f1
+
+	/// Badge text: profit equals the profit moved to retained earnings.
+	measure 'Net profit closing check Label' =
+			IF ( ROUND ( [Net Profit] - [Profit Transferred], 2 ) = 0, "✓ Matches closing entry", "Differs by " & FORMAT ( ABS ( [Net Profit] - [Profit Transferred] ), "#,0" ) )
+		displayFolder: KPI badges
+		lineageTag: 390c856b-4b3c-515f-b800-1259279e1ddc
+
+	/// Green when the check holds, red when not.
+	measure 'Net profit closing check Colour' =
+			IF ( ROUND ( [Net Profit] - [Profit Transferred], 2 ) = 0, "#2E9E6B", "#C2410C" )
+		displayFolder: KPI badges
+		lineageTag: 17fdea0a-1a59-584b-96a2-e7e9852c2bf3
+
+	/// Light background to match the colour.
+	measure 'Net profit closing check Background' =
+			IF ( ROUND ( [Net Profit] - [Profit Transferred], 2 ) = 0, "#E6F4EC", "#FBEAE2" )
+		displayFolder: KPI badges
+		lineageTag: f1338e35-f4de-55f7-ac33-137422f125e9
+
+	/// Badge text: lines per posting.
+	measure 'Postings lines Label' =
+			FORMAT ( DIVIDE ( [Lines], [Postings] ), "0.0" ) & " lines each"
+		displayFolder: KPI badges
+		lineageTag: 33918623-abc2-53e7-b664-6cec6db0af62
+
+	/// Badge text colour (neutral).
+	measure 'Postings lines Colour' =
+			"#5B6B7A"
+		displayFolder: KPI badges
+		lineageTag: f97a5da5-4a2a-5c16-9991-66989f60e77d
+
+	/// Badge background (neutral).
+	measure 'Postings lines Background' =
+			"#EEF1F4"
+		displayFolder: KPI badges
+		lineageTag: 9a4a6f10-3a94-5f70-a727-c6a588f22208
+
+	/// Badge text: share of the chart in use.
+	measure 'Accounts used share Label' =
+			FORMAT ( DIVIDE ( [Accounts Used], [Accounts in Chart] ), "0%" ) & " of chart"
+		displayFolder: KPI badges
+		lineageTag: 1e0d9885-b0a4-510f-be28-1a9f38e69844
+
+	/// Badge text colour (neutral).
+	measure 'Accounts used share Colour' =
+			"#5B6B7A"
+		displayFolder: KPI badges
+		lineageTag: 640b959a-302f-5edb-8ed4-9573e07b974f
+
+	/// Badge background (neutral).
+	measure 'Accounts used share Background' =
+			"#EEF1F4"
+		displayFolder: KPI badges
+		lineageTag: 906a5bb1-28b7-5cdb-884e-5725b8ace8dc
+
+	/// Badge text: which side the movement is on.
+	measure 'Net movement side Label' =
+			IF ( [Net Movement] >= 0, "Net debit", "Net credit" )
+		displayFolder: KPI badges
+		lineageTag: 58f1bc0d-8b18-5839-adf8-0c3dde617b08
+
+	/// Badge text colour (neutral).
+	measure 'Net movement side Colour' =
+			"#5B6B7A"
+		displayFolder: KPI badges
+		lineageTag: b4d66085-fccd-5f57-a8fa-3093fccd5d29
+
+	/// Badge background (neutral).
+	measure 'Net movement side Background' =
+			"#EEF1F4"
+		displayFolder: KPI badges
+		lineageTag: 1fdde551-04bd-54fe-894b-e7e404e8cf1b
+
+	/// Badge text: net side and size.
+	measure 'Debits side Label' =
+			IF ( [Net Movement] >= 0, "Net debit ", "Net credit " ) & FORMAT ( ABS ( [Net Movement] ), "#,0" )
+		displayFolder: KPI badges
+		lineageTag: 7f501101-b68a-592d-9f78-5f9e9b04e198
+
+	/// Badge text colour (neutral).
+	measure 'Debits side Colour' =
+			"#5B6B7A"
+		displayFolder: KPI badges
+		lineageTag: 8edb8558-79c1-5efe-9941-eafd966abd19
+
+	/// Badge background (neutral).
+	measure 'Debits side Background' =
+			"#EEF1F4"
+		displayFolder: KPI badges
+		lineageTag: 187b9d20-71a7-58e0-9213-26e8c57e4146
+
+	/// Median of the monthly debits in the current filter: the dashed line on the debits and credits chart.
+	measure 'Median Monthly Debits' =
+			MEDIANX ( VALUES ( 'Date'[Month] ), [Debits] )
+		formatString: #,0
+		displayFolder: Analytics
+		lineageTag: 9dd642a8-0da4-57c9-a72f-051a21d79dc4
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table ( type table [Column1 = text], {} )
+				in
+				    Source

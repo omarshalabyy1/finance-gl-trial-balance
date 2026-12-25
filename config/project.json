@@ -1,0 +1,15 @@
+{
+  "title": "General ledger to trial balance",
+  "input": "general-ledger.xlsx",
+  "sheets": {"gl": "GL", "accounts": "Chart of Accounts", "territory": "Territory", "calendar": "Calendar"},
+  "rules": {
+    "debit_positive_class": "Assets",
+    "closing_account_key": 1010,
+    "income_statement_lines": [
+      ["Sales", "line"], ["Sales Returns", "line"], ["Net Sales", "subtotal"], ["Cost of Sales", "line"],
+      ["Gross Profit", "subtotal"], ["Operating Expenses", "line"], ["Depreciation & Amortization", "line"],
+      ["Operating Profit", "subtotal"], ["Non-operating Items", "line"], ["Interest Expense", "line"],
+      ["Taxation", "line"], ["Net Profit", "total"]]
+  },
+  "report": {"default_year": 2020, "compare_year": 2019}
+}

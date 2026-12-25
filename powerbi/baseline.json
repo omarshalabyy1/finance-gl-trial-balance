@@ -1,0 +1,619 @@
+{
+ "fact_rows": 27909,
+ "fact_fingerprint_sha256": "71b5d8ad3865c3bbb69ecf918f41276d0d1aa7df19727869fd0ca6280beace77",
+ "total_debits": 91853668,
+ "total_credits": 91853668,
+ "raw_amount_sum": 24640002,
+ "postings": 12586,
+ "by_class_all_years": {
+  "Adjusting": {
+   "lines": 252,
+   "debits": 3656283,
+   "credits": 439335,
+   "balance": 3216948
+  },
+  "Assets": {
+   "lines": 11886,
+   "debits": 59498766,
+   "credits": 47178765,
+   "balance": 12320001
+  },
+  "Interest & Tax": {
+   "lines": 504,
+   "debits": 733680,
+   "credits": 56069,
+   "balance": 677611
+  },
+  "Liabilities and Owners Equity": {
+   "lines": 6111,
+   "debits": 14021174,
+   "credits": 26341175,
+   "balance": -12320001
+  },
+  "Non-operating": {
+   "lines": 546,
+   "debits": 348,
+   "credits": 156252,
+   "balance": -155904
+  },
+  "Operating account": {
+   "lines": 3822,
+   "debits": 8080638,
+   "credits": 126141,
+   "balance": 7954497
+  },
+  "Trading account": {
+   "lines": 4788,
+   "debits": 5862779,
+   "credits": 17555931,
+   "balance": -11693152
+  }
+ },
+ "by_report_all_years": {
+  "Adjusting": {
+   "lines": 252,
+   "debits": 3656283,
+   "credits": 439335,
+   "balance": 3216948
+  },
+  "Balance Sheet": {
+   "lines": 17997,
+   "debits": 73519940,
+   "credits": 73519940,
+   "balance": 0
+  },
+  "Profit and Loss": {
+   "lines": 9660,
+   "debits": 14677445,
+   "credits": 17894393,
+   "balance": -3216948
+  }
+ },
+ "by_country_all_years": {
+  "Australia": {
+   "lines": 3987,
+   "debits": 12421728,
+   "credits": 12421728,
+   "balance": 0
+  },
+  "Canada": {
+   "lines": 3987,
+   "debits": 6706941,
+   "credits": 6706941,
+   "balance": 0
+  },
+  "France": {
+   "lines": 3987,
+   "debits": 10645230,
+   "credits": 10645230,
+   "balance": 0
+  },
+  "Germany": {
+   "lines": 3987,
+   "debits": 13150192,
+   "credits": 13150192,
+   "balance": 0
+  },
+  "New Zealand": {
+   "lines": 3987,
+   "debits": 12218778,
+   "credits": 12218778,
+   "balance": 0
+  },
+  "UK": {
+   "lines": 3987,
+   "debits": 9366693,
+   "credits": 9366693,
+   "balance": 0
+  },
+  "USA": {
+   "lines": 3987,
+   "debits": 27344106,
+   "credits": 27344106,
+   "balance": 0
+  }
+ },
+ "by_region_all_years": {
+  "Europe": {
+   "lines": 11961,
+   "debits": 33162115,
+   "credits": 33162115,
+   "balance": 0
+  },
+  "North America": {
+   "lines": 7974,
+   "debits": 34051047,
+   "credits": 34051047,
+   "balance": 0
+  },
+  "Oceania": {
+   "lines": 7974,
+   "debits": 24640506,
+   "credits": 24640506,
+   "balance": 0
+  }
+ },
+ "by_year": {
+  "2018": {
+   "lines": 9191,
+   "debits": 19880257,
+   "credits": 19880257,
+   "balance": 0
+  },
+  "2019": {
+   "lines": 9359,
+   "debits": 31310185,
+   "credits": 31310185,
+   "balance": 0
+  },
+  "2020": {
+   "lines": 9359,
+   "debits": 40663226,
+   "credits": 40663226,
+   "balance": 0
+  }
+ },
+ "by_class_2020": {
+  "Adjusting": {
+   "lines": 84,
+   "debits": 1585735,
+   "credits": 295790,
+   "balance": 1289945
+  },
+  "Assets": {
+   "lines": 3997,
+   "debits": 25108179,
+   "credits": 22026274,
+   "balance": 3081905
+  },
+  "Interest & Tax": {
+   "lines": 168,
+   "debits": 329939,
+   "credits": 25453,
+   "balance": 304486
+  },
+  "Liabilities and Owners Equity": {
+   "lines": 2058,
+   "debits": 7116676,
+   "credits": 10198581,
+   "balance": -3081905
+  },
+  "Non-operating": {
+   "lines": 182,
+   "debits": 160,
+   "credits": 72425,
+   "balance": -72265
+  },
+  "Operating account": {
+   "lines": 1274,
+   "debits": 3858550,
+   "credits": 39356,
+   "balance": 3819194
+  },
+  "Trading account": {
+   "lines": 1596,
+   "debits": 2663987,
+   "credits": 8005347,
+   "balance": -5341360
+  }
+ },
+ "by_country_2020": {
+  "Australia": {
+   "lines": 1337,
+   "debits": 6098171,
+   "credits": 6098171,
+   "balance": 0
+  },
+  "Canada": {
+   "lines": 1337,
+   "debits": 2464539,
+   "credits": 2464539,
+   "balance": 0
+  },
+  "France": {
+   "lines": 1337,
+   "debits": 5001255,
+   "credits": 5001255,
+   "balance": 0
+  },
+  "Germany": {
+   "lines": 1337,
+   "debits": 5909280,
+   "credits": 5909280,
+   "balance": 0
+  },
+  "New Zealand": {
+   "lines": 1337,
+   "debits": 6033501,
+   "credits": 6033501,
+   "balance": 0
+  },
+  "UK": {
+   "lines": 1337,
+   "debits": 2849286,
+   "credits": 2849286,
+   "balance": 0
+  },
+  "USA": {
+   "lines": 1337,
+   "debits": 12307194,
+   "credits": 12307194,
+   "balance": 0
+  }
+ },
+ "statement_all_years": {
+  "Sales": 17555931,
+  "Sales Returns": -447289,
+  "Cost of Sales": -5415490,
+  "Operating Expenses": -6300597,
+  "Depreciation & Amortization": -1653900,
+  "Non-operating Items": 155904,
+  "Interest Expense": -62844,
+  "Taxation": -614767,
+  "Net Sales": 17108642,
+  "Gross Profit": 11693152,
+  "Operating Profit": 3738655,
+  "Net Profit": 3216948
+ },
+ "statement_by_year": {
+  "2018": {
+   "Sales": 3694374,
+   "Sales Returns": -118946,
+   "Cost of Sales": -1192182,
+   "Operating Expenses": -1235441,
+   "Depreciation & Amortization": -407004,
+   "Non-operating Items": 36477,
+   "Interest Expense": -15840,
+   "Taxation": -137582,
+   "Net Sales": 3575428,
+   "Gross Profit": 2383246,
+   "Operating Profit": 740801,
+   "Net Profit": 623856
+  },
+  "2019": {
+   "Sales": 5856210,
+   "Sales Returns": -158365,
+   "Cost of Sales": -1729299,
+   "Operating Expenses": -1960802,
+   "Depreciation & Amortization": -532056,
+   "Non-operating Items": 47162,
+   "Interest Expense": -21600,
+   "Taxation": -198103,
+   "Net Sales": 5697845,
+   "Gross Profit": 3968546,
+   "Operating Profit": 1475688,
+   "Net Profit": 1303147
+  },
+  "2020": {
+   "Sales": 8005347,
+   "Sales Returns": -169978,
+   "Cost of Sales": -2494009,
+   "Operating Expenses": -3104354,
+   "Depreciation & Amortization": -714840,
+   "Non-operating Items": 72265,
+   "Interest Expense": -25404,
+   "Taxation": -279082,
+   "Net Sales": 7835369,
+   "Gross Profit": 5341360,
+   "Operating Profit": 1522166,
+   "Net Profit": 1289945
+  }
+ },
+ "net_profit_by_country_by_year": {
+  "2018": {
+   "Australia": 17921,
+   "Canada": 67537,
+   "France": 107005,
+   "Germany": 38216,
+   "New Zealand": 97930,
+   "UK": 92678,
+   "USA": 202569
+  },
+  "2019": {
+   "Australia": -67200,
+   "Canada": 105349,
+   "France": 199126,
+   "Germany": 121392,
+   "New Zealand": 316374,
+   "UK": 206709,
+   "USA": 421397
+  },
+  "2020": {
+   "Australia": -189659,
+   "Canada": 87593,
+   "France": 261600,
+   "Germany": 166496,
+   "New Zealand": 568932,
+   "UK": -42951,
+   "USA": 437934
+  }
+ },
+ "trial_balance_2020_by_account": {
+  "Accrued Expenses": {
+   "debits": 2633892,
+   "credits": 2583130
+  },
+  "Adjusting": {
+   "debits": 1585735,
+   "credits": 295790
+  },
+  "Advertisements": {
+   "debits": 134431,
+   "credits": 0
+  },
+  "Amortization of Intangible Assets": {
+   "debits": 15960,
+   "credits": 0
+  },
+  "Cash at Bank": {
+   "debits": 10526881,
+   "credits": 11612997
+  },
+  "Cash in hand": {
+   "debits": 688956,
+   "credits": 203122
+  },
+  "Commissions": {
+   "debits": 864053,
+   "credits": 39356
+  },
+  "Cost of Sales": {
+   "debits": 2494009,
+   "credits": 0
+  },
+  "Dividend Income": {
+   "debits": 0,
+   "credits": 30030
+  },
+  "Dividends paid": {
+   "debits": 394992,
+   "credits": 0
+  },
+  "Dividends payable": {
+   "debits": 376740,
+   "credits": 394992
+  },
+  "Entertainment": {
+   "debits": 345168,
+   "credits": 0
+  },
+  "Equipment": {
+   "debits": 698880,
+   "credits": 0
+  },
+  "Exchange Loss/Gain": {
+   "debits": 160,
+   "credits": 5176
+  },
+  "Gain/Loss on Sales of Asset": {
+   "debits": 0,
+   "credits": 6351
+  },
+  "Interest Expense": {
+   "debits": 25404,
+   "credits": 0
+  },
+  "Interest Income": {
+   "debits": 0,
+   "credits": 30868
+  },
+  "Interest Payable": {
+   "debits": 24979,
+   "credits": 25404
+  },
+  "Inventory": {
+   "debits": 3297888,
+   "credits": 2494009
+  },
+  "Long Term Obligations": {
+   "debits": 0,
+   "credits": 363697
+  },
+  "Office Furniture & Equipment": {
+   "debits": 3363360,
+   "credits": 1714944
+  },
+  "Office Supplies": {
+   "debits": 163552,
+   "credits": 0
+  },
+  "Other Expenses": {
+   "debits": 314548,
+   "credits": 0
+  },
+  "Patents and trademarks": {
+   "debits": 100320,
+   "credits": 15960
+  },
+  "Professional Services": {
+   "debits": 226663,
+   "credits": 0
+  },
+  "Retained Earnings": {
+   "debits": 295790,
+   "credits": 1585735
+  },
+  "Salaries": {
+   "debits": 527436,
+   "credits": 0
+  },
+  "Sales": {
+   "debits": 0,
+   "credits": 8005347
+  },
+  "Sales Return": {
+   "debits": 169978,
+   "credits": 0
+  },
+  "Securities": {
+   "debits": 672000,
+   "credits": 0
+  },
+  "Share Capital": {
+   "debits": 0,
+   "credits": 1643200
+  },
+  "Tax payable": {
+   "debits": 223561,
+   "credits": 304535
+  },
+  "Taxation": {
+   "debits": 304535,
+   "credits": 25453
+  },
+  "Telephone": {
+   "debits": 194380,
+   "credits": 0
+  },
+  "Trade Payables": {
+   "debits": 3166722,
+   "credits": 3297888
+  },
+  "Trade Receivables": {
+   "debits": 6458774,
+   "credits": 5985242
+  },
+  "Travel": {
+   "debits": 242865,
+   "credits": 0
+  },
+  "Utilities": {
+   "debits": 130614,
+   "credits": 0
+  }
+ },
+ "balance_by_account_year_end": {
+  "2018": {
+   "Accrued Expenses": -146709,
+   "Adjusting": 623856,
+   "Advertisements": 52539,
+   "Amortization of Intangible Assets": 19008,
+   "Cash at Bank": 2056505,
+   "Cash in hand": 51186,
+   "Commissions": 290549,
+   "Cost of Sales": 1192182,
+   "Dividend Income": -15917,
+   "Dividends paid": 259667,
+   "Dividends payable": -161667,
+   "Entertainment": 135167,
+   "Equipment": 387996,
+   "Exchange Loss/Gain": -2214,
+   "Gain/Loss on Sales of Asset": -4850,
+   "Interest Expense": 15840,
+   "Interest Income": -13496,
+   "Interest Payable": -1320,
+   "Inventory": 105834,
+   "Long Term Obligations": -260000,
+   "Office Furniture & Equipment": 776004,
+   "Office Supplies": 63921,
+   "Other Expenses": 123158,
+   "Patents and trademarks": 75992,
+   "Professional Services": 88439,
+   "Retained Earnings": -623856,
+   "Salaries": 260004,
+   "Sales": -3694374,
+   "Sales Return": 118946,
+   "Securities": 258667,
+   "Share Capital": -2666667,
+   "Tax payable": -137582,
+   "Taxation": 137582,
+   "Telephone": 76018,
+   "Trade Payables": -137668,
+   "Trade Receivables": 551614,
+   "Travel": 94728,
+   "Utilities": 50918
+  },
+  "2019": {
+   "Accrued Expenses": -225425,
+   "Adjusting": 1927003,
+   "Advertisements": 136094,
+   "Amortization of Intangible Assets": 34464,
+   "Cash at Bank": 4895992,
+   "Cash in hand": 215022,
+   "Commissions": 787917,
+   "Cost of Sales": 2921481,
+   "Dividend Income": -37668,
+   "Dividends paid": 579467,
+   "Dividends payable": -196117,
+   "Entertainment": 349414,
+   "Equipment": 904596,
+   "Exchange Loss/Gain": -5919,
+   "Gain/Loss on Sales of Asset": -9935,
+   "Interest Expense": 37440,
+   "Interest Income": -30117,
+   "Interest Payable": -1920,
+   "Inventory": 522363,
+   "Long Term Obligations": -567500,
+   "Office Furniture & Equipment": 2028804,
+   "Office Supplies": 165576,
+   "Other Expenses": 318417,
+   "Patents and trademarks": 152786,
+   "Professional Services": 229492,
+   "Retained Earnings": -1927003,
+   "Salaries": 634416,
+   "Sales": -9550584,
+   "Sales Return": 277311,
+   "Securities": 642667,
+   "Share Capital": -6462667,
+   "Tax payable": -198113,
+   "Taxation": 335685,
+   "Telephone": 196783,
+   "Trade Payables": -238818,
+   "Trade Receivables": 780462,
+   "Travel": 245885,
+   "Utilities": 132249
+  },
+  "2020": {
+   "Accrued Expenses": -174663,
+   "Adjusting": 3216948,
+   "Advertisements": 270525,
+   "Amortization of Intangible Assets": 50424,
+   "Cash at Bank": 3809876,
+   "Cash in hand": 700856,
+   "Commissions": 1612614,
+   "Cost of Sales": 5415490,
+   "Dividend Income": -67698,
+   "Dividends paid": 974459,
+   "Dividends payable": -214369,
+   "Entertainment": 694582,
+   "Equipment": 1603476,
+   "Exchange Loss/Gain": -10935,
+   "Gain/Loss on Sales of Asset": -16286,
+   "Interest Expense": 62844,
+   "Interest Income": -60985,
+   "Interest Payable": -2345,
+   "Inventory": 1326242,
+   "Long Term Obligations": -931197,
+   "Office Furniture & Equipment": 3677220,
+   "Office Supplies": 329128,
+   "Other Expenses": 632965,
+   "Patents and trademarks": 237146,
+   "Professional Services": 456155,
+   "Retained Earnings": -3216948,
+   "Salaries": 1161852,
+   "Sales": -17555931,
+   "Sales Return": 447289,
+   "Securities": 1314667,
+   "Share Capital": -8105867,
+   "Tax payable": -279087,
+   "Taxation": 614767,
+   "Telephone": 391163,
+   "Trade Payables": -369984,
+   "Trade Receivables": 1253994,
+   "Travel": 488750,
+   "Utilities": 262863
+  }
+ },
+ "old_layout": {
+  "tables": 7,
+  "relationships": 4,
+  "measures": 71,
+  "output_csv_rows": {
+   "fact_gl.csv": 27909,
+   "dim_account.csv": 54,
+   "dim_territory.csv": 7,
+   "dim_transaction_type.csv": 31,
+   "dim_is_line.csv": 12
+  }
+ }
+}

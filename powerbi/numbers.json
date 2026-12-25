@@ -1,0 +1,48 @@
+{
+  "source": "Written by build_pbip.py from output/checks.json (analysis/prepare.py) and the model specs. Row counts are of the clean tables Power BI reads.",
+  "row_counts": {
+    "General Ledger": 27909,
+    "Monthly Balance": 9576,
+    "Date": 1096,
+    "Account": 54,
+    "Country": 7,
+    "Transaction Type": 31,
+    "Statement Line": 12
+  },
+  "model": {
+    "tables": 8,
+    "data_tables": 7,
+    "relationships": 7,
+    "measures": 72,
+    "columns": 45,
+    "columns_described": 45,
+    "tables_described": 8,
+    "measures_described": 72,
+    "fact_tables": 2,
+    "before_redesign": {
+      "tables": 7,
+      "relationships": 4,
+      "measures": 71,
+      "columns": 37,
+      "columns_described": 2
+    }
+  },
+  "headline": {
+    "gl_lines": 27909,
+    "postings": 12586,
+    "debits_total": 91853668,
+    "credits_total": 91853668,
+    "net_profit_2020": 1289945,
+    "monthly_balance": {
+      "rows": 9576,
+      "account_country_pairs": 266,
+      "months": 36,
+      "first_month_end": "2018-01-31",
+      "last_month_end": "2020-12-31",
+      "closing_balances_rebuilt_from_ledger_lines": 9576,
+      "closing_balances_that_differ": 0,
+      "country_months_not_netting_to_zero": 0,
+      "zero_balance_rows": 371
+    }
+  }
+}

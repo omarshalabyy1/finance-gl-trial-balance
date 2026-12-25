@@ -1,0 +1,49 @@
+/// The countries (the source calls them territories), each with its region.
+table Country
+	lineageTag: 5078798a-2f11-54bf-942d-63c8c5f61daf
+
+	/// Surrogate key of the country (the source territory key, already 1 to 7).
+	column 'Country Key'
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: e9bbd2b6-a1ad-524d-9590-6006d64608fa
+		summarizeBy: none
+		sourceColumn: Country Key
+
+	/// Country of the entity that books the line. The ledger has no departments: the entity is the country.
+	column Country
+		dataType: string
+		lineageTag: 540970b3-8d86-5fc5-9e18-3ba3d7797bca
+		sortByColumn: 'Country Key'
+		summarizeBy: none
+		sourceColumn: Country
+
+	/// Position of the region in the source order. Sorts the Region column.
+	column 'Region Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cf5a5d5c-8091-5318-9e97-b9ec2a8098a8
+		summarizeBy: none
+		sourceColumn: Region Key
+
+	/// North America, Europe or Oceania.
+	column Region
+		dataType: string
+		lineageTag: c71841f0-753b-5ff9-ae2b-0eacd60082bf
+		sortByColumn: 'Region Key'
+		summarizeBy: none
+		sourceColumn: Region
+
+	partition Country = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(OutputFolder & "dim_country.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"country_key", Int64.Type}, {"country", type text}, {"region_key", Int64.Type}, {"region", type text}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"country_key", "Country Key"}, {"country", "Country"}, {"region_key", "Region Key"}, {"region", "Region"}})
+				in
+				    Renamed

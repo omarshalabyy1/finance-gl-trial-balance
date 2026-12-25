@@ -1,0 +1,126 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 841.8,
+            "y": 597.0
+          },
+          "nodeIndex": "General Ledger",
+          "nodeLineageTag": "69fdb230-6933-521e-9747-21bab2c51212",
+          "size": {
+            "height": 324,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1283.4,
+            "y": 687.0
+          },
+          "nodeIndex": "Monthly Balance",
+          "nodeLineageTag": "59629842-7e48-5063-be82-aa82dacf6bd7",
+          "size": {
+            "height": 168,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 920.0,
+            "y": 150.0
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "78352469-4458-55b7-8d78-8ce2b784c249",
+          "size": {
+            "height": 246,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1140.8,
+            "y": 1140.0
+          },
+          "nodeIndex": "Account",
+          "nodeLineageTag": "cdaa035f-3ad4-51ab-8c9e-d2763c2ad99d",
+          "size": {
+            "height": 428,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 1361.6,
+            "y": 150.0
+          },
+          "nodeIndex": "Country",
+          "nodeLineageTag": "5078798a-2f11-54bf-942d-63c8c5f61daf",
+          "size": {
+            "height": 168,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 556.6,
+            "y": 717.0
+          },
+          "nodeIndex": "Transaction Type",
+          "nodeLineageTag": "ee0ff27c-9366-5d41-ba20-f3d37e7e9bbc",
+          "size": {
+            "height": 116,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1435.2,
+            "y": 1140.0
+          },
+          "nodeIndex": "Statement Line",
+          "nodeLineageTag": "25a321fc-94e2-5329-9f9f-51b64a86986f",
+          "size": {
+            "height": 142,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1711.2,
+            "y": 1140.0
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "765b77ff-3f16-57f6-9e5d-65a809bd1283",
+          "size": {
+            "height": 90,
+            "width": 234
+          },
+          "zIndex": 8
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 50,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

@@ -1,0 +1,27 @@
+relationship d2ee7972-adb1-52ee-8468-554b7daadd43
+	fromColumn: 'General Ledger'.Date
+	toColumn: Date.Date
+
+relationship 5315deb6-c5ec-5cc2-a679-97aeecb964da
+	fromColumn: 'General Ledger'.'Account Key'
+	toColumn: Account.'Account Key'
+
+relationship 4033f90a-8b9d-5ffd-9cd1-dbc179932480
+	fromColumn: 'General Ledger'.'Country Key'
+	toColumn: Country.'Country Key'
+
+relationship e94ff87c-4d2b-56db-8d7f-31c41947d80d
+	fromColumn: 'General Ledger'.'Type Key'
+	toColumn: 'Transaction Type'.'Type Key'
+
+relationship 4e1eb480-e5cd-5c96-a3aa-9d3ea603443c
+	fromColumn: 'Monthly Balance'.'Month End'
+	toColumn: Date.Date
+
+relationship c9338ed8-5726-5036-a77c-05e4d0f30a09
+	fromColumn: 'Monthly Balance'.'Account Key'
+	toColumn: Account.'Account Key'
+
+relationship ae7e185e-df2a-5d39-8b7b-e85074889ff1
+	fromColumn: 'Monthly Balance'.'Country Key'
+	toColumn: Country.'Country Key'

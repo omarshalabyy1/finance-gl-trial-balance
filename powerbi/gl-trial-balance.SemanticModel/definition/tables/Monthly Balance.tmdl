@@ -1,0 +1,50 @@
+/// Month-end balance of every account in every country. A periodic snapshot built from the ledger lines; the balance is semi-additive (add it across accounts, never across months).
+table 'Monthly Balance'
+	lineageTag: 59629842-7e48-5063-be82-aa82dacf6bd7
+
+	/// Last day of the month the balance is for. Hidden join column to the Date table.
+	column 'Month End'
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: 89066f85-bbb8-5ae3-a922-de78d4db177a
+		summarizeBy: none
+		sourceColumn: Month End
+
+	/// Key of the Account this row belongs to. Hidden: use the Account columns instead.
+	column 'Account Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c6f2f09a-8600-50a2-964c-1f6362709d50
+		summarizeBy: none
+		sourceColumn: Account Key
+
+	/// Key of the Country this row belongs to. Hidden: use the Country columns instead.
+	column 'Country Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7b3a9301-e024-5696-9049-6595f06b4c3a
+		summarizeBy: none
+		sourceColumn: Country Key
+
+	/// Balance at the end of the month, debit-positive, since the first posting (the ledger has no opening balances). Not additive over months: use the measure Closing Balance.
+	column 'Closing Balance'
+		dataType: int64
+		isHidden
+		formatString: #,0;-#,0;0
+		lineageTag: 8fb2e926-3cd3-50da-8c51-ffd7cb2161b2
+		summarizeBy: none
+		sourceColumn: Closing Balance
+
+	partition 'Monthly Balance' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(OutputFolder & "fact_monthly_balance.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"month_end", type date}, {"account_key", Int64.Type}, {"country_key", Int64.Type}, {"closing_balance", Int64.Type}}, "en-US"),
+				    Renamed = Table.RenameColumns(Typed, {{"month_end", "Month End"}, {"account_key", "Account Key"}, {"country_key", "Country Key"}, {"closing_balance", "Closing Balance"}})
+				in
+				    Renamed

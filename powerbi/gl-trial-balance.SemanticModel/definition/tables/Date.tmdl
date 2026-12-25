@@ -1,0 +1,82 @@
+/// Calendar: one row per day. Marked as the date table. The ledger lines join on the posting date, the monthly balance on the last day of the month.
+table Date
+	lineageTag: 78352469-4458-55b7-8d78-8ce2b784c249
+	dataCategory: Time
+
+	/// Calendar day.
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd mmm yyyy
+		lineageTag: e45b3851-8497-59b1-bdc3-2b91ba06685f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+	/// Calendar year.
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: d9cb7d4e-9410-5844-85f5-e0c3e20e2674
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+	/// Quarter of the year, for example Qtr 2.
+	column Quarter
+		dataType: string
+		lineageTag: 051655ff-88df-5209-accd-cdab45eda1be
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+	/// Month of the year, 1 to 12. Sorts the Month column.
+	column 'Month Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fd25f707-1807-53d5-9561-a8aeb963af22
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Number]
+
+	/// Month name, three letters.
+	column Month
+		dataType: string
+		lineageTag: 6918ea90-e78d-5615-ac16-4cfdf93eeef8
+		sortByColumn: 'Month Number'
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+
+	/// Year times 100 plus month. Sorts the Year Month column.
+	column 'Year Month Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9b237c10-3e02-5b1b-b38a-91aa1074e11a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Month Number]
+
+	/// Year and month as yyyy-MM.
+	column 'Year Month'
+		dataType: string
+		lineageTag: 5344454a-24ab-5f47-b96b-9d0d849ccdf3
+		sortByColumn: 'Year Month Number'
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Month]
+
+	partition Date = calculated
+		mode: import
+		source =
+				ADDCOLUMNS (
+				    CALENDAR ( DATE ( 2018, 1, 1 ), DATE ( 2020, 12, 31 ) ),
+				    "Year", YEAR ( [Date] ),
+				    "Quarter", "Qtr " & QUARTER ( [Date] ),
+				    "Month Number", MONTH ( [Date] ),
+				    "Month", FORMAT ( [Date], "MMM" ),
+				    "Year Month Number", YEAR ( [Date] ) * 100 + MONTH ( [Date] ),
+				    "Year Month", FORMAT ( [Date], "yyyy-MM" )
+				)

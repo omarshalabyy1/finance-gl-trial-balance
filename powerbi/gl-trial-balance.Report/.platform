@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "gl-trial-balance"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "47caca6b-ed2d-5406-9274-e95e7e873758"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/1.3.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY26SU09",
+      "reportVersionAtImport": "5.68",
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "LedgerTheme.json",
+      "reportVersionAtImport": "5.68",
+      "type": "RegisteredResources"
+    }
+  },
+  "layoutOptimization": "None",
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY26SU09",
+          "path": "BaseThemes/CY26SU09.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "LedgerTheme.json",
+          "path": "LedgerTheme.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "bg_pg00Home.png",
+          "path": "bg_pg00Home.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_pg01Trial.png",
+          "path": "bg_pg01Trial.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_pg02Income.png",
+          "path": "bg_pg02Income.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_pg03Drill.png",
+          "path": "bg_pg03Drill.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "defaultFilterActionIsDataFilter": true,
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true
+  }
+}
