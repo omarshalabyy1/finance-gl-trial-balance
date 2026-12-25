@@ -11,7 +11,7 @@ A ledger export is a long list of lines with one signed amount, an account numbe
 ## The solution
 
 1. **Prepare** (`analysis/prepare.py`): reads the workbook (ledger, chart of accounts, countries, calendar), derives debit and credit from the stored amount and the account class, numbers each posting, builds the month-end balance of every account in every country, splits the chart of accounts into its levels, and stops if any rule it relies on fails. It writes clean tables to `output/`.
-2. **Model** (`powerbi/gl-trial-balance.SemanticModel`): A star schema: 7 tables around two fact tables, 7 relationships, 72 explicit measures. The ledger lines and a monthly balance snapshot share the date, account and country dimensions; the five levels of the chart of accounts are columns of `Account`. Grain, relationships and the reasons for each table: [powerbi/02-model.md](powerbi/02-model.md).
+2. **Model** (`powerbi/gl-trial-balance.SemanticModel`): A star schema: 7 tables around two fact tables, 7 relationships, 73 explicit measures. The ledger lines and a monthly balance snapshot share the date, account and country dimensions; the five levels of the chart of accounts are columns of `Account`. Grain, relationships and the reasons for each table: [powerbi/02-model.md](powerbi/02-model.md).
 3. **Report** (`powerbi/gl-trial-balance.Report`): a cover and three pages: trial balance, income statement, account drill-down.
 4. **Check** (`powerbi/06-checks.md`): the number every card and table must show, computed from the source by script, and the headline numbers captured before the redesign next to the same numbers now (`analysis/baseline.py`, `powerbi/baseline.json`).
 
